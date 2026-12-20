@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // The tour is one self-contained page: public/index.html
+  rewrites: () => ({
+    beforeFiles: [{ source: "/", destination: "/index.html" }],
+    afterFiles: [],
+    fallback: [],
+  }),
   experimental: {
     agentFeedback: true,
   },
